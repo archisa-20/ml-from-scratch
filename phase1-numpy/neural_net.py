@@ -63,7 +63,7 @@ class NeuralNetwork:
             out = self.forward(X)
             self.backward(y)
 
-            if epoch % 500 == 0 and verbose:
+            if verbose:
                 loss = -np.mean(np.sum(y * np.log(np.clip(out, 1e-9, 1)), axis=1))
                 acc  = (out.argmax(axis=1) == y.argmax(axis=1)).mean()
                 print(f"Epoch {epoch:5d} | Loss: {loss:.4f} | Acc: {acc:.2%}")
